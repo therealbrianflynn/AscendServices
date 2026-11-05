@@ -31,8 +31,8 @@ export default async function UserManagementPage() {
         }}
       >
         Add people, update their personal details, choose whether they are an
-        Admin, a Server, or a Requester, and deactivate an account when they
-        should no longer sign in.
+        Admin, a Server, or a Requester, and send a note directly to a server
+        or a requester. Deactivate an account when they should no longer sign in.
       </PageIntro>
       <UserManager
         users={users}

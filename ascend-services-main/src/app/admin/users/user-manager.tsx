@@ -7,6 +7,7 @@ import { ROLE_LABELS } from "@/lib/admin/managed-user";
 import type { AdminUserView } from "@/lib/admin/users";
 import { APP_ROLES, type AppRole } from "@/lib/auth/roles";
 
+import { AdminEmailDialog } from "../email-dialog";
 import { UsersGrid } from "../users-grid";
 
 interface Draft {
@@ -50,7 +51,7 @@ function draftFrom(user: AdminUserView): Draft {
 function messageFor(code: string): string {
   if (code === "email_taken") return "That email already belongs to someone else.";
   if (code === "last_admin") return "The ministry needs at least one active admin.";
-  if (code === "self_deactivate") return "You can't deactivate your own account.";
+  if (code === "self_deactivate") return "You cannot deactivate your own account.";
   if (code === "not_found") return "That person is no longer on the list.";
   return "Check the name, email, access level, and services, then try again.";
 }
@@ -71,6 +72,7 @@ export function UserManager({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [emailTarget, setEmailTarget] = useState<AdminUserView | null>(null);
 
   const editingSelf = editingId === actorId;
 
@@ -153,7 +155,8 @@ export function UserManager({
               People
             </h2>
             <p className="mt-1 text-sm text-ascend-taupe">
-              Sort any column, or search across every field. Choose a person to edit them.
+              Sort any column, or search across every field. Choose a person to edit
+              them, or email a server or requester directly.
             </p>
           </div>
           <button
@@ -164,7 +167,19 @@ export function UserManager({
             Add person
           </button>
         </div>
-        <UsersGrid users={users} selectedId={editingId} onSelect={startEdit} />
+        <UsersGrid
+          users={users}
+          selectedId={editingId}
+          onSelect={startEdit}
+          onEmail={setEmailTarget}
+        />
+        <AdminEmailDialog
+          open={emailTarget !== null}
+          recipient={
+            emailTarget ? { name: emailTarget.name, email: emailTarget.email } : null
+          }
+          onClose={() => setEmailTarget(null)}
+        />
       </section>
 
       <form
@@ -274,7 +289,7 @@ export function UserManager({
         ) : null}
         {editingSelf ? (
           <p className="mt-2 text-sm text-ascend-taupe">
-            You can't deactivate your own account.
+            You cannot deactivate your own account.
           </p>
         ) : null}
         {error ? (

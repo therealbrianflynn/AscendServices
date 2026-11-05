@@ -9,6 +9,7 @@ import { listAdminQuestions } from "@/lib/requests/ask-admin";
 import { readSlaSettings } from "@/lib/settings/sla-settings";
 
 import { AdminQuestions } from "./admin-questions";
+import { SendEmailPanel } from "./send-email-panel";
 import { PageIntro } from "../page-intro";
 import { RequestsGrid } from "./requests-grid";
 import { ServerRoster } from "./server-roster";
@@ -56,6 +57,16 @@ export default async function AdminConsolePage() {
         request is overdue. Requester addresses are shown here so you can
         coordinate — please treat them as private.
       </PageIntro>
+
+      <section className="mt-10" aria-labelledby="admin-email-heading">
+        <h2 id="admin-email-heading" className="text-xl font-semibold text-ascend-navy">
+          Send an email
+        </h2>
+        <p className="mt-1 text-sm text-ascend-taupe">
+          Write a short note to a server, a requester, or any email address.
+        </p>
+        <SendEmailPanel />
+      </section>
 
       <section className="mt-10" aria-labelledby="admin-sla-heading">
         <h2 id="admin-sla-heading" className="text-xl font-semibold text-ascend-navy">
